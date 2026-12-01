@@ -46,7 +46,7 @@ jobs:
           framework: terraform,dockerfile
           output_format: cli,sarif
           output_file_path: console,checkov.sarif
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: checkov.sarif
@@ -66,7 +66,7 @@ jobs:
           format: sarif
           output: trivy-image.sarif
           ignore-unfixed: true
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: trivy-image.sarif
